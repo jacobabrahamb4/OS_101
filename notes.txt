@@ -1,0 +1,42 @@
+How a computer starts up -->
+
+(1). BIOS is copied from a ROM chip into the RAM
+BIOS starts executing the code.
+initializes hardware, runs some tests (POST --> power on self tests)
+BIOS searches for an OS to start
+BIOS loads and starts the OS
+OS runs
+
+How BIOS finds an OS
+
+Legacy booting -->
+BIOS loads the first sector of each bootable device into memory(at location 0x7C00)
+BIOS checks for 0xAA55 signature
+if found, it starts executing code
+
+EFI booring -->
+BIOS looks into special EFI partitions
+OS must be compiled as a EFI program
+
+in this lecture we will look into the legacy mode
+
+
+qemu-system-i386 -fda build/main_floppy.img
+
+segmant:offset (16 bit values)
+
+each segment contains 64kb memory
+each byte can be addressed using the offset value
+
+segments overlap every 16 bytes
+
+registers used for specifying the active segment
+
+CS --> currently running code segment, for processor to execute the code from, can only be modified by perofrming a jump
+DS --> data segment
+SS --> stack segment
+ES, FS, GS --> extra (data) segments
+
+IP --> only gives the offset
+
+segment: [base + index * scale + displacement]
